@@ -1,0 +1,165 @@
+---
+import "../styles/app.css";
+import Mark from "../components/Mark.astro";
+import { profile } from "../data/site";
+
+interface Props {
+  title: string;
+  description?: string;
+  image?: string;
+}
+
+const { title, description = profile.description, image = "/images/og.jpg" } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImage = new URL(image, Astro.site);
+const pageTitle = title === profile.name ? title : `${title} · ${profile.name}`;
+const path = Astro.url.pathname;
+const links = [
+  { href: "/#about", label: "About" },
+  { href: "/#experience", label: "Experience" },
+  { href: "/#ventures", label: "Ventures" },
+  { href: "/#courses", label: "Courses" },
+  { href: "/blog", label: "Blog", current: path.startsWith("/blog") },
+  { href: "/#contact", label: "Contact" },
+];
+const year = new Date().getFullYear();
+---
+
+<!doctype html>
+<html lang="en" data-theme="orbit" class="scroll-smooth scroll-pt-24">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#070b12" />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate" type="application/rss+xml" title={`${profile.name} — Blog`} href="/rss.xml" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+    <title>{pageTitle}</title>
+  </head>
+  <body>
+    <div class="scroll-progress" aria-hidden="true"></div>
+    <div class="drawer">
+      <input id="nav-drawer" type="checkbox" class="drawer-toggle" />
+      <div class="drawer-content">
+        <header class="site-nav navbar sticky top-0 z-30 border-b border-base-content/10 bg-base-100/60 px-4 backdrop-blur-xl sm:px-6">
+          <div class="navbar-start">
+            <a class="flex items-center gap-3 text-sm font-semibold tracking-tight" href="/" aria-label="Waleed Elshemy home">
+              <Mark />
+              <span>Waleed Elshemy</span>
+            </a>
+          </div>
+          <div class="navbar-center hidden lg:flex">
+            <ul class="menu menu-horizontal">
+              {
+                links.map((link) => (
+                  <li>
+                    <a href={link.href} aria-current={link.current ? "page" : undefined} class:list={{ "menu-active": link.current }}>
+                      {link.label}
+                    </a>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+          <div class="navbar-end gap-2">
+            <a class="btn btn-sm btn-glow hidden sm:inline-flex" href={`mailto:${profile.email}`}>Let's connect</a>
+            <label for="nav-drawer" class="btn btn-square drawer-button lg:hidden" aria-label="Open menu">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M3 6h18M3 12h18M3 18h18"></path>
+              </svg>
+            </label>
+          </div>
+        </header>
+
+        <slot />
+
+        <div class="divider-glow"></div>
+        <footer class="footer sm:footer-horizontal items-center bg-base-200 px-6 py-8 text-base-content">
+          <aside class="flex items-center gap-3">
+            <Mark />
+            <div>
+              <p class="font-semibold">Waleed Elshemy</p>
+              <p class="text-sm text-base-content/70">Engineering. Innovation. Impact.</p>
+              <p class="text-xs text-base-content/50">{profile.location}</p>
+            </div>
+          </aside>
+          <nav class="grid-flow-col gap-4">
+            {links.map((link) => <a class="link link-hover" href={link.href}>{link.label}</a>)}
+          </nav>
+          <aside class="text-sm text-base-content/60">© {year} Waleed Elshemy</aside>
+        </footer>
+      </div>
+      <div class="drawer-side z-40">
+        <label for="nav-drawer" aria-label="Close menu" class="drawer-overlay"></label>
+        <ul class="menu min-h-full w-72 bg-base-200 p-4">
+          <li class="menu-title">Waleed Elshemy</li>
+          {
+            links.map((link) => (
+              <li>
+                <a href={link.href} aria-current={link.current ? "page" : undefined} class:list={{ "menu-active": link.current }}>
+                  {link.label}
+                </a>
+              </li>
+            ))
+          }
+          <li><a href={`mailto:${profile.email}`}>Let's connect</a></li>
+        </ul>
+      </div>
+    </div>
+    <script>
+      const nav = document.querySelector(".site-nav");
+      const onScroll = () => nav?.setAttribute("data-scrolled", String(window.scrollY > 24));
+      onScroll();
+      window.addEventListener("scroll", onScroll, { passive: true });
+
+      // Mouse-follow spotlight on cards
+      document.querySelectorAll<HTMLElement>(".spot").forEach((el) => {
+        el.addEventListener("pointermove", (e) => {
+          const r = el.getBoundingClientRect();
+          el.style.setProperty("--mx", `${e.clientX - r.left}px`);
+          el.style.setProperty("--my", `${e.clientY - r.top}px`);
+        });
+      });
+
+      // Count-up numbers
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            io.unobserve(entry.target);
+            const el = entry.target as HTMLElement;
+            const end = Number(el.dataset.count);
+            const start = Number(el.dataset.from ?? 0);
+            if (reduce) return;
+            const t0 = performance.now();
+            const tick = (now: number) => {
+              const p = Math.min((now - t0) / 1400, 1);
+              el.textContent = String(Math.round(start + (end - start) * (1 - Math.pow(1 - p, 3))));
+              if (p < 1) requestAnimationFrame(tick);
+            };
+            requestAnimationFrame(tick);
+          });
+        },
+        { threshold: 0.6 },
+      );
+      document.querySelectorAll("[data-count]").forEach((el) => io.observe(el));
+
+      const drawer = document.getElementById("nav-drawer");
+      document.querySelectorAll(".drawer-side a").forEach((link) => {
+        link.addEventListener("click", () => {
+          if (drawer instanceof HTMLInputElement) drawer.checked = false;
+        });
+      });
+    </script>
+  </body>
+</html>

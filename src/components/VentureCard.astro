@@ -1,0 +1,50 @@
+---
+interface Props {
+  name: string;
+  category: string;
+  role: string;
+  text: string;
+  image: string;
+  alt: string;
+  href: string;
+  featured?: boolean;
+}
+const { name, category, role, text, image, alt, href, featured = false } = Astro.props;
+const Tag = href ? "a" : "div";
+---
+
+<Tag
+  class:list={["spot group block overflow-hidden", featured ? "md:col-span-3" : ""]}
+  href={href || undefined}
+  target={href ? "_blank" : undefined}
+  rel={href ? "noreferrer" : undefined}
+>
+  {
+    featured ? (
+      <article class="relative isolate min-h-[22rem] md:min-h-[26rem]">
+        <img src={image} alt={alt} class="absolute inset-0 -z-20 h-full w-full object-cover transition duration-700 motion-safe:group-hover:scale-105" />
+        <div class="absolute inset-0 -z-10 bg-linear-to-r from-base-100 via-base-100/70 to-transparent"></div>
+        <div class="flex h-full min-h-[inherit] max-w-xl flex-col justify-end gap-3 p-8 sm:p-12">
+          <span class="badge badge-primary badge-soft w-fit">{category} · Featured</span>
+          <h3 class="text-gradient text-4xl font-bold tracking-tight sm:text-5xl">{name}</h3>
+          <p class="text-sm font-medium text-primary">{role}</p>
+          <p class="text-base leading-relaxed text-base-content/85">{text}</p>
+          {href && <p class="mt-2 text-sm font-medium text-primary">Open site ↗</p>}
+        </div>
+      </article>
+    ) : (
+      <article class="flex h-full flex-col">
+        <figure class="h-52 overflow-hidden">
+          <img src={image} alt={alt} class="h-full w-full object-cover transition duration-700 motion-safe:group-hover:scale-110" />
+        </figure>
+        <div class="flex flex-1 flex-col gap-2 p-6">
+          <span class="badge badge-outline badge-primary badge-sm w-fit">{category}</span>
+          <h3 class="text-xl font-semibold tracking-tight">{name}</h3>
+          <p class="text-sm font-medium text-primary/90">{role}</p>
+          <p class="text-sm leading-relaxed text-base-content/75">{text}</p>
+          {href && <p class="mt-auto pt-2 text-sm font-medium text-primary transition group-hover:translate-x-1">Open site ↗</p>}
+        </div>
+      </article>
+    )
+  }
+</Tag>

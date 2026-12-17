@@ -1,0 +1,19 @@
+---
+interface Props {
+  num: string;
+  label: string;
+  title: string;
+  sub?: string;
+}
+const { num, label, title, sub } = Astro.props;
+---
+
+<div data-rise class="mb-12 flex items-end gap-5">
+  <span class="section-num text-7xl sm:text-8xl" aria-hidden="true">{num}</span>
+  <div class="pb-1">
+    <p class="text-xs font-semibold tracking-[0.2em] text-primary uppercase">{label}</p>
+    <h2 class="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">{title}</h2>
+    {sub && <p class="mt-2 text-base text-base-content/70">{sub}</p>}
+  </div>
+  <div class="divider-glow mb-3 hidden flex-1 lg:block"></div>
+</div>

@@ -1,0 +1,18 @@
+import rss from "@astrojs/rss";
+import { profile } from "../data/site";
+import { getPosts } from "../lib/posts";
+
+export async function GET(context: { site: URL }) {
+  const posts = await getPosts();
+  return rss({
+    title: profile.name,
+    description: profile.description,
+    site: context.site,
+    items: posts.map((post) => ({
+      title: post.data.title,
+      pubDate: post.data.date,
+      description: post.data.description,
+      link: `/blog/${post.id}/`,
+    })),
+  });
+}

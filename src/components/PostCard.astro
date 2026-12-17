@@ -1,0 +1,32 @@
+---
+interface Props {
+  href: string;
+  cover: string;
+  coverAlt: string;
+  topic: string;
+  title: string;
+  description: string;
+  date: string;
+  level?: 2 | 3;
+}
+
+const { href, cover, coverAlt, topic, title, description, date, level = 3 } = Astro.props;
+const Title = level === 2 ? "h2" : "h3";
+---
+
+<a data-rise href={href} class="spot group flex flex-col overflow-hidden">
+  <figure class="h-44 overflow-hidden">
+    <img src={cover} alt={coverAlt} class="h-full w-full object-cover transition duration-700 motion-safe:group-hover:scale-110" />
+  </figure>
+  <div class="flex flex-1 flex-col gap-2 p-6">
+    <div class="flex items-center justify-between gap-3">
+      <span class="badge badge-outline badge-primary badge-sm">{topic}</span>
+      <span class="text-xs text-base-content/50">{date}</span>
+    </div>
+    <Title class="text-xl leading-snug font-semibold tracking-tight">{title}</Title>
+    <p class="text-sm text-base-content/70">{description}</p>
+    <div class="mt-auto pt-2">
+      <span class="text-sm font-medium text-primary transition group-hover:translate-x-1 inline-block">Read →</span>
+    </div>
+  </div>
+</a>

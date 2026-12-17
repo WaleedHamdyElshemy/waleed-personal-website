@@ -1,0 +1,40 @@
+---
+import Base from "../../layouts/Base.astro";
+import { formatDate } from "../../data/site";
+import { getPosts } from "../../lib/posts";
+import { render } from "astro:content";
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post) => ({
+    params: { id: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+---
+
+<Base title={post.data.title} description={post.data.description} image={post.data.cover}>
+  <main class="mx-auto max-w-3xl px-6 py-16">
+    <div class="breadcrumbs text-sm">
+      <ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="/blog">Blog</a></li>
+        <li>{post.data.title}</li>
+      </ul>
+    </div>
+    <p class="mt-6"><span class="badge badge-outline">{post.data.topic}</span></p>
+    <h1 class="mt-4 text-4xl font-semibold tracking-tight">{post.data.title}</h1>
+    <p class="mt-3 text-sm text-base-content/60">{formatDate(post.data.date)}</p>
+    <figure class="mt-8 overflow-hidden rounded-box border border-base-content/10">
+      <img src={post.data.cover} alt={post.data.coverAlt} class="h-72 w-full object-cover sm:h-80" />
+    </figure>
+    <article class="writing mt-8 text-base leading-relaxed">
+      <Content />
+    </article>
+    <div class="divider"></div>
+    <a class="link" href="/blog">All posts</a>
+  </main>
+</Base>

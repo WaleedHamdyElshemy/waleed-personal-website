@@ -1,0 +1,36 @@
+---
+import Base from "../../layouts/Base.astro";
+import PostCard from "../../components/PostCard.astro";
+import { formatDate, profile } from "../../data/site";
+import { getPosts } from "../../lib/posts";
+
+const posts = await getPosts();
+---
+
+<Base title="Blog" description="Notes by Waleed Elshemy on engineering, vehicles, and space.">
+  <main class="mx-auto max-w-7xl px-6 py-16">
+    <div data-rise class="max-w-xl">
+      <p class="text-xs font-semibold tracking-[0.18em] text-primary uppercase">Writing</p>
+      <h1 class="mt-3 text-gradient pb-1 text-5xl font-bold tracking-tight">Blog</h1>
+      <p class="mt-3 text-sm leading-relaxed text-base-content/75">
+        Short notes from {profile.location}. New posts are Markdown files in this site.
+      </p>
+    </div>
+    <div class="mt-10 grid gap-6 lg:grid-cols-3">
+      {
+        posts.map((post) => (
+          <PostCard
+            href={`/blog/${post.id}`}
+            cover={post.data.cover}
+            coverAlt={post.data.coverAlt}
+            topic={post.data.topic}
+            title={post.data.title}
+            description={post.data.description}
+            date={formatDate(post.data.date)}
+            level={2}
+          />
+        ))
+      }
+    </div>
+  </main>
+</Base>

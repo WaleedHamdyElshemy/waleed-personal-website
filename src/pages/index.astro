@@ -1,0 +1,296 @@
+---
+import Base from "../layouts/Base.astro";
+import PostCard from "../components/PostCard.astro";
+import VentureCard from "../components/VentureCard.astro";
+import SectionHead from "../components/SectionHead.astro";
+import { courses, focus, formatDate, profile, roles, ventures } from "../data/site";
+import { getPosts } from "../lib/posts";
+
+const posts = (await getPosts()).slice(0, 3);
+
+const icons = {
+  space: `<svg class="size-7" viewBox="0 0 24 24" aria-hidden="true"><rect x="0.4" y="10.2" width="7.4" height="3.6" rx="0.4" fill="currentColor"/><rect x="16.2" y="10.2" width="7.4" height="3.6" rx="0.4" fill="currentColor"/><rect x="8.8" y="7.4" width="6.4" height="9.2" rx="1" fill="currentColor"/><rect x="11.35" y="3.4" width="1.3" height="4" fill="currentColor"/><circle cx="12" cy="2.8" r="1.2" fill="currentColor"/></svg>`,
+  auto: `<svg class="size-7" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M3.4 14.6 5.6 10.2A2 2 0 0 1 7.4 9h2.2l1-2h3.6l.8 2h1.2a2 2 0 0 1 1.8 1.2l2.2 4.4H3.4Zm5.2-2.2 1-2h4.4l.8 2H8.6ZM2 14.6h20v1.5a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1v-1.5ZM6.4 19.4a1.9 1.9 0 1 0 0-3.8 1.9 1.9 0 0 0 0 3.8Zm0-1.1a.8.8 0 1 1 0-1.6.8.8 0 0 1 0 1.6Zm11.2 1.1a1.9 1.9 0 1 0 0-3.8 1.9 1.9 0 0 0 0 3.8Zm0-1.1a.8.8 0 1 1 0-1.6.8.8 0 0 1 0 1.6Z"/></svg>`,
+  ev: `<svg class="size-7" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M1.2 14.2 2.8 10.6A1.6 1.6 0 0 1 4.3 9.6h2.4l.7-1.6h2.8l.6 1.6h1.2a1.6 1.6 0 0 1 1.5 1l1.5 3.6H1.2Zm3.6-1.8.8-1.6h3.4l.6 1.6H4.8ZM.8 14.2h13.6v1.3H.8v-1.3ZM3.5 17.6a1.35 1.35 0 1 0 0-2.7 1.35 1.35 0 0 0 0 2.7Zm0-.8a.55.55 0 1 1 0-1.1.55.55 0 0 1 0 1.1Zm7.6.8a1.35 1.35 0 1 0 0-2.7 1.35 1.35 0 0 0 0 2.7Zm0-.8a.55.55 0 1 1 0-1.1.55.55 0 0 1 0 1.1Z"/><path fill="currentColor" d="M18.4 3.2 14.6 9.2h2.6l-1.9 6.8 5.8-7.6h-2.6l1.9-5.2Z"/></svg>`,
+  ventures: `<svg class="size-7" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M4.2 21V7.4A1.6 1.6 0 0 1 5.8 5.8h7.2a1.6 1.6 0 0 1 1.6 1.6V21H4.2Zm2.1-11.2h2.2v2H6.3v-2Zm3.6 0h2.2v2H9.9v-2Zm-3.6 3.4h2.2v2H6.3v-2Zm3.6 0h2.2v2H9.9v-2Zm-3.6 3.4h2.2V19H6.3v-2.4Zm3.6 0h2.2V19H9.9v-2.4ZM14.6 11.4h3.6a1.2 1.2 0 0 1 1.2 1.2V21h-4.8v-9.6Zm1.6 2.2h1.8v1.7h-1.8v-1.7Zm0 3.1h1.8V18h-1.8v-1.3ZM2.4 20.2h19.2V21.6H2.4V20.2Z"/></svg>`,
+  tools: `<svg class="size-7" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2.5" y="4" width="7" height="5" rx="1"/><rect x="14.5" y="4" width="7" height="5" rx="1"/><rect x="8.5" y="15" width="7" height="5" rx="1"/><path d="M9.5 6.5h5M6 9v3.5h6V15M18 9v3.5h-6"/></svg>`,
+};
+
+const chips = [
+  { label: "Space technology", icon: icons.space },
+  { label: "Automotive engineering", icon: icons.auto },
+  { label: "Electric mobility", icon: icons.ev },
+  { label: "Technology ventures", icon: icons.ventures },
+];
+const focusIcons = [icons.space, icons.auto, icons.ev, icons.tools];
+
+const skills = [
+  "Satellite systems",
+  "Model-based development",
+  "ISO 26262",
+  "ASPICE",
+  "EV powertrain",
+  "Inverters",
+  "Onboard chargers",
+  "Software architecture",
+  "Engineering leadership",
+];
+---
+
+<Base title={profile.name}>
+  <main>
+    <!-- 01 HERO -->
+    <section class="hero relative isolate min-h-svh overflow-hidden" aria-label="Earth's horizon from orbit">
+      <img src="/images/hero-orbit.jpg" alt="" class="hero-drift absolute inset-0 -z-30 h-full w-full max-w-none object-cover object-[62%_58%]" />
+      <div class="starfield absolute inset-0 -z-20 opacity-70"></div>
+      <div class="atmo pointer-events-none absolute inset-0 -z-20"></div>
+      <div class="hero-overlay -z-10 bg-transparent! bg-linear-to-r! from-base-100 via-base-100/70 to-transparent"></div>
+      <div class="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-56 bg-linear-to-t from-base-100 to-transparent"></div>
+      <div class="hero-content w-full max-w-7xl items-center px-6 pt-24 pb-40 text-left">
+        <div class="grid w-full items-center gap-12 lg:grid-cols-[1.15fr_0.85fr]">
+          <div class="max-w-2xl">
+            <p class="hero-in inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-xs font-semibold tracking-[0.18em] text-primary uppercase">
+              <span class="status status-primary"></span>
+              Engineer · Entrepreneur · Builder
+            </p>
+            <h1 class="text-gradient hero-in mt-6 pb-2 text-6xl leading-[0.95] font-bold tracking-tight sm:text-8xl" style="animation-delay: 0.12s">Waleed<br />Elshemy</h1>
+            <p class="hero-in mt-6 max-w-lg text-xl tracking-tight text-base-content/95 sm:text-2xl" style="animation-delay: 0.24s">
+              Engineering the Next Frontier — <span class="text-gradient-warm font-semibold">from Earth to Space</span>
+            </p>
+            <p class="hero-in mt-3 text-base-content/80" style="animation-delay: 0.34s">
+              <span class="text-rotate text-lg duration-9000 sm:text-xl">
+                <span>
+                  <span>Space systems</span>
+                  <span>Vehicle software</span>
+                  <span>Electric powertrains</span>
+                  <span>Engineering teams</span>
+                </span>
+              </span>
+            </p>
+            <p class="hero-in mt-4 max-w-md text-base leading-relaxed text-base-content/80" style="animation-delay: 0.44s">
+              Aerospace-trained engineer, engineering leader, and technology entrepreneur. Based in {profile.location}.
+            </p>
+            <div class="hero-in mt-9 flex flex-wrap items-center gap-4" style="animation-delay: 0.56s">
+              <a class="btn btn-glow btn-lg" href="#about">Explore my journey</a>
+              <a class="btn btn-ghost btn-lg border-base-content/20" href="/blog">Read the blog →</a>
+            </div>
+          </div>
+          <ul class="glass grid grid-cols-2 gap-2 rounded-3xl p-3 lg:max-w-sm lg:justify-self-end lg:grid-cols-1" aria-label="Fields of work">
+            {
+              chips.map((chip, i) => (
+                <li
+                  class="hero-in group flex items-center gap-3 rounded-2xl px-3 py-3 transition duration-300 hover:bg-primary/10 hover:shadow-[0_0_30px_-8px_var(--color-primary)]"
+                  style={`animation-delay: ${0.4 + i * 0.12}s`}
+                >
+                  <span class="grid size-11 shrink-0 place-items-center rounded-xl border border-primary/25 bg-primary/10 text-primary transition group-hover:scale-110 group-hover:bg-primary group-hover:text-primary-content" set:html={chip.icon} />
+                  <span class="text-sm font-medium">{chip.label}</span>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+      <a href="#about" class="absolute bottom-20 left-1/2 z-10 hidden -translate-x-1/2 flex-col items-center gap-2 text-xs tracking-[0.2em] text-base-content/60 uppercase transition hover:text-primary sm:flex" aria-label="Scroll to about">
+        Scroll
+        <svg class="scroll-cue size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+      </a>
+    </section>
+
+    <!-- FOCUS -->
+    <div class="relative z-10 mx-auto -mt-20 w-full max-w-7xl px-6">
+      <section class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4" aria-label="Focus" data-stagger>
+        {
+          focus.map((item, index) => (
+            <article class="spot p-6">
+              <div class="flex items-center justify-between">
+                <span class="grid size-11 place-items-center rounded-xl bg-primary/10 text-primary" set:html={focusIcons[index]} />
+                <span class="font-display text-xs font-semibold tracking-[0.16em] text-base-content/35">0{index + 1}</span>
+              </div>
+              <h2 class="mt-5 text-lg font-semibold tracking-tight">{item.title}</h2>
+              <p class="mt-1.5 text-sm leading-relaxed text-base-content/70">{item.detail}</p>
+            </article>
+          ))
+        }
+      </section>
+    </div>
+
+    <!-- 01 ABOUT -->
+    <section id="about" class="relative mx-auto max-w-7xl scroll-mt-24 px-6 py-28">
+      <SectionHead num="01" label="About" title="A builder at the intersection of engineering and innovation" />
+      <div class="grid items-center gap-12 lg:grid-cols-[auto_1fr]">
+        <div data-rise class="relative mx-auto w-64 sm:w-72 lg:mx-0">
+          <div class="absolute -inset-3 -z-10 rounded-[2rem] bg-linear-to-br from-primary/60 via-secondary/30 to-accent/50 opacity-60 blur-2xl"></div>
+          <div class="rounded-3xl bg-linear-to-br from-primary via-secondary to-accent p-[2px]">
+            <img src="/images/waleed.jpg" alt="Waleed Elshemy" class="aspect-[4/5] w-full rounded-[calc(1.5rem-2px)] object-cover object-[center_18%]" />
+          </div>
+          <div class="glass absolute -right-4 -bottom-5 rounded-2xl px-4 py-3 sm:-right-10">
+            <p class="text-xs text-base-content/60">Based in</p>
+            <p class="font-display text-xl font-semibold">Cairo</p>
+          </div>
+        </div>
+        <div data-rise>
+          <p class="max-w-2xl text-lg leading-relaxed text-base-content/80">
+            I have always been interested in how complex technologies are designed, engineered, and brought to life. My journey began in aerospace engineering and moved into automotive embedded software, electric mobility, and space technology. I care about building teams, creating products, and turning technical ideas into working systems.
+          </p>
+          <div class="mt-10 grid max-w-2xl grid-cols-3 gap-4">
+            <div class="glass rounded-2xl p-5">
+              <p class="font-display text-4xl font-bold"><span class="text-gradient-warm" data-count="2018" data-from="2000">2018</span></p>
+              <p class="mt-1 text-xs text-base-content/60">Engineering since</p>
+            </div>
+            <div class="glass rounded-2xl p-5">
+              <p class="font-display text-4xl font-bold"><span class="text-gradient-warm" data-count={ventures.length}>{ventures.length}</span></p>
+              <p class="mt-1 text-xs text-base-content/60">Ventures started</p>
+            </div>
+            <div class="glass rounded-2xl p-5">
+              <p class="font-display text-4xl font-bold"><span class="text-gradient-warm" data-count={roles.length}>{roles.length}</span></p>
+              <p class="mt-1 text-xs text-base-content/60">Roles since 2018</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 EXPERIENCE -->
+    <section id="experience" class="section-band relative scroll-mt-24 py-28">
+      <div class="grid-texture absolute inset-0"></div>
+      <div class="relative mx-auto max-w-7xl px-6">
+        <SectionHead num="02" label="Since 2018" title="Experience" sub="Building, leading, and shipping." />
+        <div class="grid gap-14 lg:grid-cols-[1.4fr_1fr]">
+          <ol data-stagger class="relative ml-4 space-y-8 border-l-0">
+            <span class="tl-line absolute top-3 bottom-0 left-[-1px] w-0.5" aria-hidden="true"></span>
+            {
+              roles.map((role) => {
+                const current = role.when.endsWith("present");
+                return (
+                  <li class="relative pl-12">
+                    <span
+                      class:list={[
+                        "absolute top-0 -left-[1.4rem] grid size-11 place-items-center rounded-full border font-display text-sm font-bold",
+                        current ? "pulse-ring border-success/60 bg-base-100 text-success" : "border-primary/30 bg-base-100 text-primary",
+                      ]}
+                      aria-label={current ? "Current role" : undefined}
+                    >
+                      {role.org.slice(0, 2)}
+                    </span>
+                    <div class="spot p-6">
+                      <div class="flex flex-wrap items-center gap-3">
+                        <p class="text-xs font-semibold tracking-wide text-primary">{role.when}</p>
+                        {current && <span class="badge badge-success badge-soft badge-sm">Current</span>}
+                      </div>
+                      <h3 class="mt-2 text-xl font-semibold tracking-tight">{role.org}</h3>
+                      <p class="text-sm font-medium text-base-content/90">{role.title}</p>
+                      <p class="mt-2 text-sm leading-relaxed text-base-content/70">{role.detail}</p>
+                    </div>
+                  </li>
+                );
+              })
+            }
+          </ol>
+          <aside data-rise class="lg:sticky lg:top-28 lg:self-start">
+            <div class="glass rounded-3xl p-7">
+              <p class="text-xs font-semibold tracking-[0.2em] text-accent uppercase">Toolkit</p>
+              <h3 class="mt-2 text-2xl font-semibold tracking-tight">Where the work goes deep</h3>
+              <div class="mt-5 flex flex-wrap gap-2">
+                {skills.map((skill) => <span class="rounded-full border border-primary/25 bg-primary/10 px-3 py-1.5 text-sm text-base-content/90 transition hover:border-primary/60 hover:bg-primary/20">{skill}</span>)}
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 VENTURES -->
+    <section id="ventures" class="mx-auto max-w-7xl scroll-mt-24 px-6 py-28">
+      <SectionHead num="03" label="Companies" title="Ventures" sub="Companies and tools I have started." />
+      <div class="grid gap-6 md:grid-cols-3" data-stagger>
+        {ventures.map((venture, i) => <VentureCard {...venture} featured={i === 0} />)}
+      </div>
+    </section>
+
+    <!-- 04 COURSES -->
+    <section id="courses" class="section-band relative scroll-mt-24 py-28">
+      <div class="grid-texture absolute inset-0"></div>
+      <div class="relative mx-auto max-w-7xl px-6">
+        <SectionHead num="04" label="Teaching" title="Udemy courses" sub="Model-based development, taught from production experience." />
+        <div class="grid gap-6 md:grid-cols-2" data-stagger>
+          {
+            courses.map((course) => (
+              <a class="spot group flex flex-col overflow-hidden sm:flex-row" href={course.href} target="_blank" rel="noreferrer sponsored">
+                <figure class="relative h-48 shrink-0 overflow-hidden sm:h-auto sm:w-2/5">
+                  <img src={course.image} alt={course.alt} class="h-full w-full object-cover transition duration-700 motion-safe:group-hover:scale-110" />
+                  <div class="absolute inset-0 bg-linear-to-t from-base-200/80 to-transparent sm:bg-linear-to-r sm:from-transparent sm:to-base-200/70"></div>
+                </figure>
+                <div class="flex flex-1 flex-col gap-3 p-6">
+                  <div class="flex items-center justify-between gap-3">
+                    <span class="badge badge-outline badge-primary badge-sm">{course.level}</span>
+                    <span class="text-xs text-base-content/50">Updated {course.updated}</span>
+                  </div>
+                  <h3 class="text-xl leading-snug font-semibold tracking-tight">{course.title}</h3>
+                  <p class="text-sm text-base-content/70">{course.tagline}</p>
+                  <div class="mt-auto flex flex-wrap items-center gap-x-4 gap-y-1 pt-2 text-sm">
+                    <span class="font-semibold text-accent">★ {course.rating}</span>
+                    <span class="text-base-content/60">{course.ratings} ratings</span>
+                    <span class="text-base-content/60">{course.students} students</span>
+                  </div>
+                  <p class="text-sm font-medium text-primary transition group-hover:translate-x-1">View on Udemy ↗</p>
+                </div>
+              </a>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 WRITING -->
+    <section class="relative py-28">
+      <div class="relative mx-auto max-w-7xl px-6">
+        <SectionHead num="05" label="Writing" title="From the blog" sub="Short notes on engineering, vehicles, and space." />
+        <div class="grid gap-6 lg:grid-cols-3">
+          {
+            posts.map((post) => (
+              <PostCard
+                href={`/blog/${post.id}`}
+                cover={post.data.cover}
+                coverAlt={post.data.coverAlt}
+                topic={post.data.topic}
+                title={post.data.title}
+                description={post.data.description}
+                date={formatDate(post.data.date)}
+              />
+            ))
+          }
+        </div>
+        <div class="mt-10 text-center"><a class="btn btn-outline" href="/blog">All posts →</a></div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="relative isolate scroll-mt-24 overflow-hidden py-36">
+      <img src="/images/hero-orbit.jpg" alt="" class="absolute inset-0 -z-20 h-full w-full object-cover object-[60%_70%]" />
+      <div class="absolute inset-0 -z-10 bg-linear-to-b from-base-100 via-base-100/70 to-base-100"></div>
+      <div class="atmo absolute inset-0 -z-10"></div>
+      <div data-rise class="mx-auto max-w-3xl px-6 text-center">
+        <p class="text-xs font-semibold tracking-[0.2em] text-primary uppercase">Contact</p>
+        <h2 class="text-gradient mt-4 pb-1 text-5xl font-bold tracking-tight sm:text-7xl">Let's build something.</h2>
+        <p class="mx-auto mt-5 max-w-lg text-lg leading-relaxed text-base-content/80">
+          A project, an engineering question, or a conversation. I read every note.
+        </p>
+        <div class="mt-9 flex flex-wrap items-center justify-center gap-4">
+          <a class="btn btn-glow btn-lg" href={`mailto:${profile.email}`}>{profile.email}</a>
+        </div>
+        <div class="mt-6 flex items-center justify-center gap-3">
+          <a class="btn btn-circle glass" href={profile.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn">
+            <svg class="size-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4v11.5H3V9.75Zm6.5 0h3.8v1.6h.06c.53-1 1.82-2.05 3.75-2.05 4 0 4.74 2.63 4.74 6.05v5.9h-4v-5.23c0-1.25-.02-2.85-1.74-2.85-1.74 0-2 1.36-2 2.76v5.32h-4V9.75Z" /></svg>
+          </a>
+          <a class="btn btn-circle glass" href={profile.mbdmind} target="_blank" rel="noreferrer" aria-label="MBDmind">
+            <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" /></svg>
+          </a>
+          <a class="btn btn-circle glass" href={`mailto:${profile.email}`} aria-label="Email">
+            <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></svg>
+          </a>
+        </div>
+        <p class="mt-6 text-xs text-base-content/50">{profile.location}</p>
+      </div>
+    </section>
+  </main>
+</Base>
