@@ -339,3 +339,52 @@ body {
 .writing :where(li + li) {
   margin-top: 0.35rem;
 }
+
+/* Orbit rings in the hero */
+.orbit-ring {
+  transform-origin: 50% 50%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .orbit-spin {
+    animation: spin 90s linear infinite;
+    transform-origin: 50% 50%;
+  }
+  .orbit-spin-rev {
+    animation: spin 140s linear infinite reverse;
+    transform-origin: 50% 50%;
+  }
+  .journey-path {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: draw linear both;
+    animation-timeline: view();
+    animation-range: entry 10% cover 45%;
+  }
+  .journey-node {
+    animation: rise 0.6s ease both;
+    animation-timeline: view();
+    animation-range: entry 20% cover 40%;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Curved horizon divider */
+.horizon {
+  height: 90px;
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+  border-top: 1px solid color-mix(in oklch, var(--color-primary) 55%, transparent);
+  box-shadow: 0 -14px 50px -10px color-mix(in oklch, var(--color-primary) 45%, transparent);
+  background: linear-gradient(to bottom, color-mix(in oklch, var(--color-primary) 8%, transparent), transparent);
+}

@@ -24,6 +24,13 @@ const chips = [
 ];
 const focusIcons = [icons.space, icons.auto, icons.ev, icons.tools];
 
+const journey = [
+  { year: "Training", title: "Aerospace engineering", detail: "Where the journey began." },
+  { year: "2018", title: "Automotive software", detail: "Inverter and charger models at Valeo." },
+  { year: "2024", title: "Electric mobility", detail: "EV powertrain platform at EVRaid." },
+  { year: "2025", title: "Space technology", detail: "Co-founding AQMAAR in Cairo." },
+];
+
 const skills = [
   "Satellite systems",
   "Model-based development",
@@ -44,6 +51,19 @@ const skills = [
       <img src="/images/hero-orbit.jpg" alt="" class="hero-drift absolute inset-0 -z-30 h-full w-full max-w-none object-cover object-[62%_58%]" />
       <div class="starfield absolute inset-0 -z-20 opacity-70"></div>
       <div class="atmo pointer-events-none absolute inset-0 -z-20"></div>
+      <svg class="pointer-events-none absolute top-1/2 right-[-8%] -z-10 hidden h-[130%] -translate-y-1/2 opacity-60 lg:block" viewBox="0 0 800 800" fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="ringg" x1="0" x2="1"><stop offset="0" stop-color="var(--color-primary)" stop-opacity="0.05" /><stop offset="1" stop-color="var(--color-primary)" stop-opacity="0.6" /></linearGradient>
+        </defs>
+        <g class="orbit-spin">
+          <ellipse cx="400" cy="400" rx="340" ry="130" transform="rotate(-24 400 400)" stroke="url(#ringg)" stroke-width="1.2" />
+          <circle r="6" fill="var(--color-accent)"><animateMotion dur="26s" repeatCount="indefinite" path="M740,400 A340,130 0 1,1 60,400 A340,130 0 1,1 740,400" rotate="auto" /></circle>
+        </g>
+        <g class="orbit-spin-rev">
+          <ellipse cx="400" cy="400" rx="260" ry="260" stroke="url(#ringg)" stroke-width="1" stroke-dasharray="2 8" />
+          <circle cx="660" cy="400" r="4" fill="var(--color-primary)" />
+        </g>
+      </svg>
       <div class="hero-overlay -z-10 bg-transparent! bg-linear-to-r! from-base-100 via-base-100/70 to-transparent"></div>
       <div class="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-56 bg-linear-to-t from-base-100 to-transparent"></div>
       <div class="hero-content w-full max-w-7xl items-center px-6 pt-24 pb-40 text-left">
@@ -147,6 +167,38 @@ const skills = [
             </div>
           </div>
         </div>
+      </div>
+    </section>
+
+
+    <!-- JOURNEY -->
+    <section class="relative mx-auto max-w-7xl px-6 pb-8" aria-label="Career path from Earth to space">
+      <div data-rise class="glass rounded-3xl px-6 py-10 sm:px-10">
+        <p class="text-xs font-semibold tracking-[0.2em] text-accent uppercase">The path</p>
+        <h3 class="mt-2 text-2xl font-semibold tracking-tight">From the ground up to orbit</h3>
+        <svg class="mt-8 hidden w-full md:block" viewBox="0 0 1000 150" fill="none" aria-hidden="true">
+          <path class="journey-path" pathLength="1" d="M125 130 C 250 130, 250 100, 375 100 S 500 60, 625 60 S 750 20, 875 20" stroke="url(#pathg)" stroke-width="3" stroke-linecap="round" />
+          <defs><linearGradient id="pathg" x1="0" x2="1"><stop offset="0" stop-color="var(--color-secondary)" /><stop offset="1" stop-color="var(--color-accent)" /></linearGradient></defs>
+          {
+            [[125, 130], [375, 100], [625, 60], [875, 20]].map(([x, y], i) => (
+              <g class="journey-node">
+                <circle cx={x} cy={y} r="14" fill="var(--color-base-100)" stroke={i === 3 ? "var(--color-accent)" : "var(--color-primary)"} stroke-width="2" />
+                <circle cx={x} cy={y} r="5" fill={i === 3 ? "var(--color-accent)" : "var(--color-primary)"} />
+              </g>
+            ))
+          }
+        </svg>
+        <ol class="mt-6 grid gap-6 md:mt-2 md:grid-cols-4 md:text-center">
+          {
+            journey.map((step, i) => (
+              <li>
+                <p class="font-display text-xs font-semibold tracking-[0.16em] text-primary">{step.year}</p>
+                <p class="mt-1 text-lg font-semibold tracking-tight">{step.title}</p>
+                <p class="mt-1 text-sm text-base-content/70">{step.detail}</p>
+              </li>
+            ))
+          }
+        </ol>
       </div>
     </section>
 
@@ -264,6 +316,7 @@ const skills = [
       </div>
     </section>
 
+    <div class="horizon mx-auto max-w-5xl"></div>
     <!-- CONTACT -->
     <section id="contact" class="relative isolate scroll-mt-24 overflow-hidden py-36">
       <img src="/images/hero-orbit.jpg" alt="" class="absolute inset-0 -z-20 h-full w-full object-cover object-[60%_70%]" />
